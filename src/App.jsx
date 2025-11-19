@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import InputGroup from './components/InputGroup';
 import MapSection from './components/MapSection';
+import TetrisPanel from './components/TetrisPanel';
 import { calculateMonthlyPayment, cleanNumber, formatNumber } from './utils/mortgage';
 
 function App() {
@@ -42,43 +43,47 @@ function App() {
 
   return (
     <div className="app-container">
-      <div className="calculator-card">
-        <h1 className="app-title">Mortgage Calculator</h1>
+      <div className="main-content">
+        <div className="calculator-card">
+          <h1 className="app-title">Mortgage Calculator</h1>
 
-        <div className="input-section">
-          <InputGroup
-            label="Property Value"
-            value={propertyValue}
-            onChange={handleInputChange(setPropertyValue)}
-            prefix="$"
-          />
-          <InputGroup
-            label="Down Payment"
-            value={downPayment}
-            onChange={handleInputChange(setDownPayment)}
-            suffix="%"
-          />
-          <InputGroup
-            label="Interest Rate"
-            value={interestRate}
-            onChange={handleInputChange(setInterestRate)}
-            suffix="%"
-          />
-          <InputGroup
-            label="Loan Term (Years)"
-            value={loanTerm}
-            onChange={handleInputChange(setLoanTerm)}
-          />
+          <div className="input-section">
+            <InputGroup
+              label="Property Value"
+              value={propertyValue}
+              onChange={handleInputChange(setPropertyValue)}
+              prefix="$"
+            />
+            <InputGroup
+              label="Down Payment"
+              value={downPayment}
+              onChange={handleInputChange(setDownPayment)}
+              suffix="%"
+            />
+            <InputGroup
+              label="Interest Rate"
+              value={interestRate}
+              onChange={handleInputChange(setInterestRate)}
+              suffix="%"
+            />
+            <InputGroup
+              label="Loan Term (Years)"
+              value={loanTerm}
+              onChange={handleInputChange(setLoanTerm)}
+            />
+          </div>
+
+          <div className="result-section">
+            <h2 className="result-label">Estimated Monthly Payment</h2>
+            <div className="result-value">{formatCurrency(monthlyPayment)}</div>
+          </div>
+
+          <div className="separator" style={{ margin: '30px 0', borderBottom: '1px solid #eee' }}></div>
+
+          <MapSection />
         </div>
 
-        <div className="result-section">
-          <h2 className="result-label">Estimated Monthly Payment</h2>
-          <div className="result-value">{formatCurrency(monthlyPayment)}</div>
-        </div>
-
-        <div className="separator" style={{ margin: '30px 0', borderBottom: '1px solid #eee' }}></div>
-
-        <MapSection />
+        <TetrisPanel />
       </div>
     </div>
   );
