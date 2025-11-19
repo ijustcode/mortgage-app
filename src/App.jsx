@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import InputGroup from './components/InputGroup';
+import MapSection from './components/MapSection';
 import { calculateMonthlyPayment, cleanNumber, formatNumber } from './utils/mortgage';
 
 function App() {
@@ -74,6 +75,10 @@ function App() {
           <h2 className="result-label">Estimated Monthly Payment</h2>
           <div className="result-value">{formatCurrency(monthlyPayment)}</div>
         </div>
+
+        <div className="separator" style={{ margin: '30px 0', borderBottom: '1px solid #eee' }}></div>
+
+        <MapSection />
       </div>
     </div>
   );
